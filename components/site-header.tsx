@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { navItems, profile } from "@/lib/profile";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   const [activeId, setActiveId] = useState<string>(navItems[0].id);
@@ -55,6 +56,9 @@ export function SiteHeader() {
                 </li>
               );
             })}
+            <li className="ml-1 sm:ml-2">
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
       </div>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* 기본값은 Dark(별자리 지도). Light는 html[data-theme="light"]에서 토큰과 배경을 덮어씁니다. */
 :root {
   --background: #050b1f;
   --foreground: #e8f0ff;
@@ -10,6 +11,19 @@
   --card: #0b1a3b;
   --border: #25407a;
   --radius: 1.25rem;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --background: #f3f8ff;
+  --foreground: #0b1b3a;
+  --muted-foreground: #4a5f86;
+  --primary: #1a52c4;
+  --primary-foreground: #ffffff;
+  --accent: #dde9fd;
+  --card: #ffffff;
+  --border: #bcd0f0;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -43,7 +57,7 @@ body {
   overflow-wrap: break-word;
 }
 
-/* 별자리 지도: 블루블랙 그라데이션 위에 큰 격자, 작은 격자, 별 점을 겹쳐 둡니다. */
+/* Dark: 블루블랙 그라데이션 위에 큰 격자, 작은 격자, 별 점을 겹쳐 둡니다. */
 body::before {
   content: "";
   position: fixed;
@@ -70,4 +84,31 @@ body::before {
     26px 26px,
     100% 100%,
     100% 100%;
+}
+
+/* Light: 밝은 하늘 그라데이션과, 아래로 갈수록 가까워지는 원근 격자 바닥. */
+html[data-theme="light"] body::before {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(180deg, #f8fbff 0%, #e8f1ff 55%, #cfe1fb 100%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+html[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  right: -60%;
+  bottom: 0;
+  left: -60%;
+  z-index: -1;
+  height: 130vh;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(26, 82, 196, 0.45) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(26, 82, 196, 0.45) 1.5px, transparent 1.5px);
+  background-size: 80px 80px;
+  background-position: center bottom;
+  transform: perspective(520px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 45%, transparent 85%);
 }

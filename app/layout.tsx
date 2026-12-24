@@ -15,6 +15,9 @@ const notoSansKr = Noto_Sans_KR({
   display: "swap",
 });
 
+// 첫 화면이 그려지기 전에 저장된 테마를 적용해 깜빡임을 막습니다.
+const themeInitScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}`;
+
 export const metadata: Metadata = {
   title: "오미주 | 보안을 생각하는 웹개발자",
   description:
@@ -29,7 +32,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} ${geistMono.variable} bg-background`}>
+    <html
+      lang="ko"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${notoSansKr.variable} ${geistMono.variable} bg-background`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen font-sans text-foreground antialiased">
         {children}
       </body>
