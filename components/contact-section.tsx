@@ -39,7 +39,7 @@ export function ContactSection() {
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex items-center gap-5 rounded-card border border-border bg-background p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex items-center gap-5 rounded-card border border-border bg-card/70 p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_32px_-12px_var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                   <Icon className="size-6" aria-hidden="true" />
