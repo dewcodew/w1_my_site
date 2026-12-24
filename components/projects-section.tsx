@@ -22,7 +22,7 @@ export function ProjectsSection() {
               <li key={project.id} className="min-w-0">
                 <a
                   href={`#${project.id}`}
-                  className="group flex h-full flex-col rounded-card border border-border bg-background p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex h-full flex-col rounded-card border border-border bg-card/70 p-7 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_32px_-12px_var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span className="w-fit rounded-full bg-accent px-3 py-1 text-sm font-medium text-primary">
                     {project.tag}
@@ -51,7 +51,7 @@ export function ProjectsSection() {
       <section
         id="project-details"
         aria-labelledby="project-details-title"
-        className="bg-accent/60 px-4 py-20 sm:px-8 md:py-28"
+        className="border-y border-border/60 bg-card/40 px-4 py-20 sm:px-8 md:py-28"
       >
         <div className="mx-auto max-w-5xl">
           <SectionHeading
@@ -65,7 +65,7 @@ export function ProjectsSection() {
                 key={project.id}
                 id={project.id}
                 aria-labelledby={`${project.id}-title`}
-                className="scroll-mt-24 min-w-0 rounded-card border border-border bg-background p-6 shadow-sm sm:p-10"
+                className="scroll-mt-24 min-w-0 rounded-card border border-border bg-card/80 p-6 backdrop-blur-sm sm:p-10"
               >
                 <span className="rounded-full bg-accent px-3 py-1 text-sm font-medium text-primary">
                   {project.tag}

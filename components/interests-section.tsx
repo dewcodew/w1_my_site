@@ -6,7 +6,7 @@ export function InterestsSection() {
     <section
       id="interests"
       aria-labelledby="interests-title"
-      className="scroll-mt-16 bg-accent/60 px-4 py-20 sm:px-8 md:py-28"
+      className="scroll-mt-16 border-y border-border/60 bg-card/40 px-4 py-20 sm:px-8 md:py-28"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeading
@@ -19,7 +19,7 @@ export function InterestsSection() {
           {interests.map(({ title, description, icon: Icon }) => (
             <li
               key={title}
-              className="flex min-w-0 flex-col rounded-card border border-border bg-background p-7 shadow-sm"
+              className="flex min-w-0 flex-col rounded-card border border-border bg-card/70 p-7 backdrop-blur-sm"
             >
               <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-primary">
                 <Icon className="size-6" aria-hidden="true" />

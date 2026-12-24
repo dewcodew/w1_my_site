@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1f1a17;
-  --muted-foreground: #6b6259;
-  --primary: #d9480f;
-  --primary-foreground: #ffffff;
-  --accent: #fff3ea;
-  --border: #f1e3d8;
+  --background: #050b1f;
+  --foreground: #e8f0ff;
+  --muted-foreground: #9aaed0;
+  --primary: #5cc8ff;
+  --primary-foreground: #04101f;
+  --accent: #10285a;
+  --card: #0b1a3b;
+  --border: #25407a;
   --radius: 1.25rem;
 }
 
@@ -18,9 +19,11 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-card: var(--card);
   --color-border: var(--border);
   --radius-card: var(--radius);
   --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
@@ -34,9 +37,37 @@ html {
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 별자리 지도: 블루블랙 그라데이션 위에 큰 격자, 작은 격자, 별 점을 겹쳐 둡니다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 150px 130px, rgba(190, 220, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 210px 40px, rgba(255, 255, 255, 0.7), transparent),
+    linear-gradient(rgba(120, 170, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(120, 170, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 0%, rgba(40, 90, 220, 0.35), transparent 55%),
+    linear-gradient(180deg, #02050f 0%, #06122d 50%, #0a1f4d 100%);
+  background-size:
+    260px 260px,
+    260px 260px,
+    260px 260px,
+    104px 104px,
+    104px 104px,
+    26px 26px,
+    26px 26px,
+    100% 100%,
+    100% 100%;
 }

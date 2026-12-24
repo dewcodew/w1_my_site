@@ -1,8 +1,16 @@
-import { BarChart3, Code2, Sparkles, type LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  Code2,
+  Network,
+  PenTool,
+  Sparkles,
+  Terminal,
+  type LucideIcon,
+} from "lucide-react";
 
 export const profile = {
   name: "오미주",
-  title: "AI로 배우는 웹개발자 오미주",
+  title: "보안을 생각하는 웹개발자 오미주",
   school: "서울여자대학교",
   major: "사이버보안전공 3학년",
   email: "duuduu@co.kr",
@@ -16,6 +24,15 @@ export const navItems = [
   { id: "projects", label: "프로젝트" },
   { id: "contact", label: "연락" },
 ] as const;
+
+export const heroInterests: { label: string; icon: LucideIcon }[] = [
+  { label: "AI 활용", icon: Sparkles },
+  { label: "웹개발", icon: Code2 },
+  { label: "데이터분석", icon: BarChart3 },
+  { label: "개발", icon: Terminal },
+  { label: "UX/UI", icon: PenTool },
+  { label: "네트워크", icon: Network },
+];
 
 export type Interest = {
   title: string;
